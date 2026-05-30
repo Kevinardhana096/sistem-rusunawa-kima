@@ -11,21 +11,21 @@
 | **Versi Dokumen** | 1.0 |
 | **Tanggal** | 28 Mei 2026 |
 | **Status** | Draft / Referensi |
-| **Stakeholder** | Pengelola Rusunawa, Pemerintah Daerah, Penghuni |
+| **Stakeholder** | Pengelola Rusunawa, PT KIMA, Penghuni |
 
 ---
 
 ## 2. Latar Belakang
 
-Rumah Susun Sederhana Sewa (Rusunawa) merupakan program pemerintah untuk menyediakan hunian layak bagi masyarakat berpenghasilan rendah. Pengelolaan penyewaan Rusunawa saat ini umumnya masih dilakukan secara manual atau semi-digital, sehingga menimbulkan berbagai masalah seperti:
+Rumah Susun Sederhana Sewa (Rusunawa) KIMA merupakan hunian yang dikelola oleh PT KIMA (Kawasan Industri Makassar). Saat ini, pengelolaan dan monitoring penyewaan Rusunawa masih dilakukan menggunakan Microsoft Excel oleh Divisi Bisnis Operasional PT KIMA. Metode ini menimbulkan berbagai kendala, antara lain:
 
-- Kesulitan monitoring status hunian (terisi/kosong)
+- Kesulitan monitoring status hunian (terisi/kosong) secara real-time
 - Keterlambatan pembayaran sewa yang tidak terdeteksi dini
-- Data penghuni yang tidak terintegrasi
-- Proses administrasi yang lambat dan rawan kesalahan
-- Kurangnya transparansi dalam pengelolaan
+- Data penghuni yang tersebar di banyak file dan tidak terintegrasi
+- Proses administrasi yang lambat dan rawan kesalahan input manual
+- Kurangnya transparansi dan akuntabilitas dalam pengelolaan
 
-Sistem ini dibutuhkan untuk mendigitalisasi dan mengotomasi proses monitoring penyewaan Rusunawa agar lebih efisien, transparan, dan akuntabel.
+Oleh karena itu, Divisi Bisnis Operasional PT KIMA ingin melakukan digitalisasi dengan membangun sebuah sistem informasi yang dapat mempermudah pekerjaan pengelolaan penyewaan Rusunawa, sehingga proses monitoring menjadi lebih efisien, akurat, dan terintegrasi.
 
 ---
 
@@ -50,9 +50,8 @@ Sistem ini dibutuhkan untuk mendigitalisasi dan mengotomasi proses monitoring pe
 | Persona | Deskripsi | Kebutuhan Utama |
 |---------|-----------|-----------------|
 | **Admin/Pengelola Rusunawa** | Staf yang mengelola operasional harian | Dashboard monitoring, manajemen penghuni, penagihan |
-| **Kepala Pengelola / Pimpinan** | Pengambil keputusan strategis | Laporan, analitik, overview performa |
+| **Divisi Bisnis Operasional PT KIMA** | Pengambil keputusan dan pengawas pengelolaan | Laporan, analitik, overview performa |
 | **Penghuni** | Penyewa unit Rusunawa | Cek tagihan, riwayat pembayaran, pengajuan keluhan |
-| **Pemerintah Daerah** | Pihak yang mengawasi program | Laporan agregat, audit trail |
 
 ---
 
@@ -128,7 +127,7 @@ Sistem ini dibutuhkan untuk mendigitalisasi dan mengotomasi proses monitoring pe
 - Uptime minimal 99.5%
 
 ### 6.2 Keamanan
-- Autentikasi multi-level (admin, pengelola, penghuni)
+- Autentikasi multi-level (Admin Pengelola, Divisi Bisnis Operasional PT KIMA, Penghuni)
 - Enkripsi data sensitif (data pribadi penghuni)
 - Role-Based Access Control (RBAC)
 - Backup data otomatis harian
@@ -140,8 +139,8 @@ Sistem ini dibutuhkan untuk mendigitalisasi dan mengotomasi proses monitoring pe
 - Opsional: aplikasi mobile (PWA atau native)
 
 ### 6.4 Skalabilitas
-- Arsitektur yang mendukung penambahan gedung/blok Rusunawa baru
-- Multi-tenant support jika dikelola oleh beberapa instansi
+- Arsitektur yang mendukung penambahan gedung/blok Rusunawa baru di lingkungan PT KIMA
+- Modular design agar fitur dapat dikembangkan secara bertahap
 
 ---
 
@@ -382,7 +381,7 @@ Keluar    (tanggal akhir baru)
 | Penghuni tidak melek teknologi | Rendahnya adopsi | Tinggi | Sosialisasi, UI sederhana, bantuan offline |
 | Gangguan internet | Sistem tidak bisa diakses | Sedang | Offline mode, PWA, infrastruktur redundan |
 | Data breach | Kebocoran data pribadi | Rendah | Enkripsi, audit security berkala |
-| Resistensi pengelola | Tidak mau pindah dari manual | Sedang | Training, pendampingan, tunjukkan benefit |
+| Resistensi staf | Tidak mau pindah dari Excel | Sedang | Training, pendampingan, tunjukkan benefit dibanding Excel |
 | Budget terbatas | Fitur tidak lengkap | Sedang | Prioritasi MVP, development bertahap |
 
 ---
@@ -390,10 +389,10 @@ Keluar    (tanggal akhir baru)
 ## 14. Asumsi & Batasan
 
 ### Asumsi
-- Pengelola Rusunawa memiliki akses internet yang stabil
-- Data penghuni existing sudah tersedia untuk migrasi
-- Ada kebijakan tarif sewa yang sudah ditetapkan
-- Tersedia SDM untuk operasional sistem
+- PT KIMA dan pengelola Rusunawa memiliki akses internet yang stabil
+- Data penghuni existing di Excel sudah tersedia untuk migrasi ke sistem baru
+- Ada kebijakan tarif sewa yang sudah ditetapkan oleh PT KIMA
+- Tersedia SDM dari Divisi Bisnis Operasional PT KIMA untuk operasional sistem
 
 ### Batasan (Out of Scope untuk V1)
 - Sistem tidak menangani proses pembangunan fisik Rusunawa
@@ -405,10 +404,10 @@ Keluar    (tanggal akhir baru)
 
 ## 15. Referensi Regulasi
 
-- **Peraturan Pemerintah No. 14 Tahun 2016** tentang Penyelenggaraan Perumahan dan Kawasan Permukiman
-- **Permen PUPR No. 01/PRT/M/2018** tentang Bantuan Pembangunan dan Pengelolaan Rumah Susun
+- **UU No. 20 Tahun 2011** tentang Rumah Susun
 - **UU No. 27 Tahun 2022** tentang Perlindungan Data Pribadi
-- Peraturan Daerah setempat terkait pengelolaan Rusunawa
+- Kebijakan internal PT KIMA terkait pengelolaan aset dan penyewaan Rusunawa
+- Peraturan Daerah setempat yang relevan dengan pengelolaan Rusunawa
 
 ---
 
@@ -416,10 +415,10 @@ Keluar    (tanggal akhir baru)
 
 | Role | Nama | Tanggal | Status |
 |------|------|---------|--------|
-| Product Owner | __________ | ____/____/____ | ☐ Approved |
+| Product Owner (Divisi Bisnis Operasional PT KIMA) | __________ | ____/____/____ | ☐ Approved |
 | Tech Lead | __________ | ____/____/____ | ☐ Approved |
-| Stakeholder | __________ | ____/____/____ | ☐ Approved |
+| Pengelola Rusunawa | __________ | ____/____/____ | ☐ Approved |
 
 ---
 
-*Dokumen ini bersifat draft dan untuk referensi. Dapat disesuaikan sesuai kebutuhan spesifik instansi pengelola Rusunawa.*
+*Dokumen ini bersifat draft dan untuk referensi. Dapat disesuaikan sesuai kebutuhan Divisi Bisnis Operasional PT KIMA dan pengelola Rusunawa KIMA.*
